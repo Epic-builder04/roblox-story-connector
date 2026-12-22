@@ -1,0 +1,11 @@
+# One-click setup on Render.com ("New > Blueprint" and point it at your GitHub repo)
+services:
+  - type: web
+    name: roblox-story-shorts
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --http
+    healthCheckPath: /health
+    envVars:
+      - key: MCP_PATH          # becomes the secret part of your connector URL
+        generateValue: true
